@@ -599,6 +599,8 @@ s0.parentNode.insertBefore(s1,s0);
 <script>
   (function(){
     var dd = document.getElementById('langDd'), b = document.getElementById('langBtn');
+    document.querySelectorAll('.lang-menu a').forEach(function(a){ a.addEventListener('click', function(){ try{ localStorage.setItem('cs_lang', a.getAttribute('hreflang')); }catch(e){} }); });
+    document.querySelectorAll('.m-langs a').forEach(function(a){ a.addEventListener('click', function(){ try{ localStorage.setItem('cs_lang', a.textContent.trim().toLowerCase()); }catch(e){} }); });
     if (!dd || !b) return;
     b.addEventListener('click', function(e){ e.stopPropagation(); var o = dd.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
     document.addEventListener('click', function(e){ if (!dd.contains(e.target)) { dd.classList.remove('open'); b.setAttribute('aria-expanded','false'); } });

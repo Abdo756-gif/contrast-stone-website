@@ -2,6 +2,19 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
+<script>
+(function(){try{
+  if(/[?&]nolang\b/.test(location.search))return;
+  var map={en:"catalog-en.html",ar:"catalog.html",ru:"catalog-ru.html"},saved=localStorage.getItem('cs_lang'),target=null;
+  if(saved){ if(saved!=='en'&&map[saved])target=map[saved]; }
+  else{
+    var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'];
+    for(var i=0;i<ls.length;i++){var p=String(ls[i]).toLowerCase().slice(0,2); if(map[p]){ if(p!=='en')target=map[p]; break; }}
+  }
+  if(target)location.replace(target+location.search+location.hash);
+}catch(e){}})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Materials Catalog | Contrast Stone</title>
 <meta name="description" content="Browse 60+ quartz and marble materials from India, Turkey, Germany and Spain. Thickness, colors and slab sizes, with a WhatsApp inquiry for each material.">
@@ -813,6 +826,8 @@
 <script>
   (function(){
     var dd = document.getElementById('langDd'), b = document.getElementById('langBtn');
+    document.querySelectorAll('.lang-menu a').forEach(function(a){ a.addEventListener('click', function(){ try{ localStorage.setItem('cs_lang', a.getAttribute('hreflang')); }catch(e){} }); });
+    document.querySelectorAll('.m-langs a').forEach(function(a){ a.addEventListener('click', function(){ try{ localStorage.setItem('cs_lang', a.textContent.trim().toLowerCase()); }catch(e){} }); });
     if (!dd || !b) return;
     b.addEventListener('click', function(e){ e.stopPropagation(); var o = dd.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
     document.addEventListener('click', function(e){ if (!dd.contains(e.target)) { dd.classList.remove('open'); b.setAttribute('aria-expanded','false'); } });
