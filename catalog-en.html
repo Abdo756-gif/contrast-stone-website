@@ -3,10 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Catalog | Contrast Stone</title>
-<meta name="description" content="Contrast Stone materials catalog - Indian, Turkish, German, and Spanish quartz and marble. Browse available materials with thickness and sizes.">
-<meta property="og:title" content="Contrast Stone Catalog">
-<meta property="og:description" content="All available materials in one place.">
+<title>Materials Catalog | Contrast Stone</title>
+<meta name="description" content="Browse 60+ quartz and marble materials from India, Turkey, Germany and Spain. Thickness, colors and slab sizes, with a WhatsApp inquiry for each material.">
+<meta property="og:title" content="Materials Catalog | Contrast Stone">
+<meta property="og:description" content="60+ imported quartz and marble materials for kitchen countertops.">
+<link rel="canonical" href="https://www.contraststone.com/catalog-en.html">
+<link rel="alternate" hreflang="en" href="https://www.contraststone.com/catalog-en.html">
+<link rel="alternate" hreflang="ar" href="https://www.contraststone.com/catalog.html">
+<link rel="alternate" hreflang="x-default" href="https://www.contraststone.com/catalog-en.html">
+<meta name="theme-color" content="#0b0c12">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.contraststone.com/catalog-en.html">
+<meta property="og:site_name" content="Contrast Stone">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.contraststone.com/hero-marble.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="favicon-32.png">
@@ -160,6 +171,16 @@
 
     /* Image protection */
     img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;}
+
+  .filter-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:36px;}
+  .search-box{flex:1 1 260px;max-width:380px;background:rgba(255,255,255,.06);border:1px solid var(--line-dark);border-radius:20px;color:var(--ink);padding:11px 20px;font-family:var(--body);font-size:.9rem;}
+  .search-box:focus{outline:2px solid var(--clay);outline-offset:1px;}
+  .tone-chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .tone-chip{cursor:pointer;background:none;border:1px solid var(--line-dark);border-radius:20px;padding:9px 16px;font-size:.82rem;font-weight:700;color:var(--ink);font-family:var(--body);}
+  .tone-chip.active{background:var(--clay);border-color:var(--clay);color:#fff;}
+  .mat-card.f-hide{display:none;}
+  .origin-group.f-empty{display:none;}
+  #noResults{display:none;}
 </style>
 </head>
 <body>
@@ -179,11 +200,10 @@
     <a href="https://wa.me/201123883389" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16.001 3C9.11 3 3.5 8.611 3.5 15.5c0 2.29.62 4.44 1.7 6.29L3 29l7.4-2.15A12.44 12.44 0 0 0 16.001 28C22.891 28 28.5 22.39 28.5 15.5S22.891 3 16.001 3Z" fill="currentColor"/></svg></a>
     <a href="https://www.facebook.com/contraststone" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></svg></a>
     <a href="https://www.instagram.com/contrast_stone" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor"/></svg></a>
-    <a href="#" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M16.5 2h-3v13.6a2.9 2.9 0 1 1-2.06-2.78V9.7a6 6 0 1 0 5.06 5.93V9.03a7.6 7.6 0 0 0 4.5 1.46V7.4a4.6 4.6 0 0 1-4.5-4.5V2Z"/></svg></a>
   </div>
   <div class="topbar-right">
     <a class="lang-link" href="catalog.html">العربية</a>
-    <a class="admin-link" id="adminLoginLink" href="javascript:void(0)">Admin Login</a>
+    <a class="admin-link" id="adminLoginLink" href="javascript:void(0)" style="display:none">Admin Login</a>
     <a class="nav-cta" href="https://wa.me/201123883389" target="_blank" rel="noopener">
       Get a Quote
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -238,7 +258,7 @@
     <div class="wrap">
       <span class="section-label">Catalog</span>
       <h1>Our Materials</h1>
-      <p>Browse our available materials, grouped by country of origin — Indian, Turkish, German, and Spanish. Pick a section above.</p>
+      <p>Browse our materials, grouped by country of origin: Indian, Turkish, German and Spanish. Search by name or filter by color below.</p>
     </div>
   </section>
 
@@ -252,7 +272,19 @@
         <button class="origin-tab" data-origin="spanish">Spanish</button>
       </div>
 
+      <div class="filter-row">
+        <input type="search" class="search-box" id="searchBox" placeholder="Search by name or color" aria-label="Search by name or color">
+        <div class="tone-chips" id="toneChips">
+          <button class="tone-chip active" data-tone="all">All colors</button>
+          <button class="tone-chip" data-tone="white">White</button>
+          <button class="tone-chip" data-tone="gray">Gray</button>
+          <button class="tone-chip" data-tone="black">Black</button>
+          <button class="tone-chip" data-tone="beige">Beige &amp; Gold</button>
+        </div>
+      </div>
+
       <div id="catalogRoot"></div>
+      <div id="noResults" class="empty-note"><b>No materials match your search</b>Try a different name or color, or ask us on WhatsApp.</div>
     </div>
   </section>
 
@@ -273,7 +305,15 @@
 
 <footer class="footer">
   <div class="footer-logo logo-mark" role="img" aria-label="Contrast Stone"></div>
-  <div>© 2026 Contrast Stone · <a href="https://www.facebook.com/contraststone" target="_blank" rel="noopener">Facebook</a></div>
+  <div>© 2026 Contrast Stone</div>
+  <div style="margin-top:10px;line-height:2;">New Cairo, Third Settlement, Al-Alf Masna' Zone, Factory 604</div>
+  <div style="margin-top:6px;">
+    <a href="https://wa.me/201123883389" target="_blank" rel="noopener">WhatsApp</a> ·
+    <a href="mailto:contact@contraststone.com">contact@contraststone.com</a> ·
+    <a href="https://www.facebook.com/contraststone" target="_blank" rel="noopener">Facebook</a> ·
+    <a href="https://www.instagram.com/contrast_stone" target="_blank" rel="noopener">Instagram</a> ·
+    <a href="index.html">Home</a>
+  </div>
 </footer>
 
   <script>
@@ -401,6 +441,16 @@
     return 'https://wa.me/201123883389?text=' + msg;
   }
 
+  function toneOf(color){
+    var c = (color || '').toLowerCase();
+    var head = c.split(' with ')[0].split(/\sب\S/)[0];
+    if (/black|navy|أسود/.test(head)) return 'black';
+    if (/white|أبيض/.test(head)) return 'white';
+    if (/gr[ae]y|greige|رمادي|اسمنتي/.test(head)) return 'gray';
+    if (/beige|brown|gold|بيج|بني|ذهب/.test(head)) return 'beige';
+    return 'other';
+  }
+
   var cardCounter = 0;
 
   function renderCard(item){
@@ -420,12 +470,13 @@
       photo = '<div class="mat-photo" id="' + cardId + '" data-count="' + imgs.length + '">' + slides + nav + '</div>';
     }
     return '' +
-      '<div class="mat-card" data-slug="' + slug + '">' +
+      '<div class="mat-card" data-slug="' + slug + '" data-tone="' + toneOf(item.color) + '" data-search="' + (item.name + ' ' + (item.color || '')).toLowerCase().replace(/"/g, '') + '">' +
         photo +
         '<div class="mat-body">' +
           '<div class="mat-name">' + item.name + '</div>' +
           '<div class="mat-meta">' +
             (item.thickness ? '<span><b>' + LABELS.thickness + ':</b> ' + item.thickness + '</span>' : '') +
+            (item.tableSize ? '<span><b>' + LABELS.tableSize + ':</b> ' + item.tableSize + '</span>' : '') +
             (item.color ? '<span><b>' + LABELS.color + ':</b> ' + item.color + '</span>' : '') +
           '</div>' +
           '<a class="mat-cta" href="' + waLink(item.name) + '" target="_blank" rel="noopener">' +
@@ -460,6 +511,7 @@
     var statusMap = {};
 
     var loginLink = document.getElementById('adminLoginLink');
+    if (/admin/.test(location.hash)) loginLink.style.display = '';
     var overlay = document.getElementById('adminLoginOverlay');
     var emailInput = document.getElementById('adminEmail');
     var passInput = document.getElementById('adminPassword');
@@ -535,7 +587,7 @@
 
     sb.auth.getSession().then(function(res){
       isAdmin = !!(res.data && res.data.session);
-      if (isAdmin) loginLink.textContent = 'Log out';
+      if (isAdmin) { loginLink.style.display = ''; loginLink.textContent = 'Log out'; }
       loadStock();
     });
   })();
@@ -630,6 +682,43 @@
     var targetTabs = document.getElementById('originTabs');
     if (targetTabs) { setTimeout(function(){ targetTabs.scrollIntoView({behavior:'instant', block:'start'}); }, 0); }
   }
+
+  /* search + color filter */
+  (function(){
+    var box = document.getElementById('searchBox');
+    var chips = document.querySelectorAll('.tone-chip');
+    var none = document.getElementById('noResults');
+    var tone = 'all';
+    function apply(){
+      var q = (box.value || '').trim().toLowerCase();
+      var active = q !== '' || tone !== 'all';
+      var total = 0;
+      document.querySelectorAll('.origin-group').forEach(function(g){
+        var cards = g.querySelectorAll('.mat-card'), shown = 0;
+        cards.forEach(function(card){
+          var ok = (tone === 'all' || card.getAttribute('data-tone') === tone) && (q === '' || card.getAttribute('data-search').indexOf(q) !== -1);
+          card.classList.toggle('f-hide', !ok);
+          if (ok) shown++;
+        });
+        total += shown;
+        g.classList.toggle('f-empty', active && shown === 0);
+        var cnt = g.querySelector('.count');
+        if (cnt) {
+          var unit = 'materials';
+          cnt.textContent = active ? shown + ' of ' + cards.length + ' ' + unit : cards.length + ' ' + unit;
+        }
+      });
+      none.style.display = (active && total === 0) ? 'block' : 'none';
+    }
+    box.addEventListener('input', apply);
+    chips.forEach(function(ch){
+      ch.addEventListener('click', function(){
+        tone = ch.getAttribute('data-tone');
+        chips.forEach(function(x){ x.classList.toggle('active', x === ch); });
+        apply();
+      });
+    });
+  })();
 
   var navToggle = document.getElementById('navToggle');
   var mobileMenu = document.getElementById('mobileMenu');
