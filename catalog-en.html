@@ -57,7 +57,7 @@
   .mobile-menu a{color:var(--cream); font-family:var(--disp); font-weight:700; font-size:1.6rem; padding:16px 0; border-bottom:1px solid var(--line);}
   .mobile-menu-close{position:absolute; top:20px; left:22px; width:38px; height:38px; background:none; border:1px solid rgba(239,230,216,.3); color:var(--cream); cursor:pointer;}
   .nav-cta{display:inline-flex; align-items:center; gap:9px; font-size:.8rem; font-weight:800; color:#fff; background:var(--clay); padding:10px 18px; border-radius:8px; animation:none;}
-  .lang-link{font-size:.8rem; color:var(--taupe); border-bottom:1px solid rgba(169,154,134,.4); padding-bottom:3px;}
+  .lang-link{font-size:.8rem; color:var(--taupe); border:1px solid rgba(169,154,134,.4); border-radius:8px; padding:7px 12px;}
   .lang-link:hover{color:var(--cream);}
   @keyframes pulse-line{0%,100%{opacity:1;} 50%{opacity:.55;}}
   .wa-float{position:fixed; bottom:24px; left:24px; z-index:70; width:56px; height:56px; border-radius:50%; background:#25D366; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(0,0,0,.3); animation:pulse 2.2s ease-out infinite;}
@@ -181,6 +181,18 @@
   .mat-card.f-hide{display:none;}
   .origin-group.f-empty{display:none;}
   #noResults{display:none;}
+
+  .lang-dd{position:relative;display:inline-block;}
+  .lang-btn{background:none;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
+  .lang-menu{display:none;position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:150px;background:#15131c;border:1px solid rgba(201,161,90,.4);border-radius:8px;padding:4px;z-index:500;}
+  .lang-dd.open .lang-menu{display:block;}
+  .lang-menu a{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:6px;color:#a39dae;font-size:13px;font-weight:700;border:0;}
+  .lang-menu a:hover{background:rgba(184,128,74,.18);color:#fff;}
+  .lang-menu a.on{background:rgba(184,128,74,.25);color:#fff;}
+  .lang-menu a.on::after{content:"\2713";color:#D9B98A;}
+  .m-langs{display:flex;gap:12px;justify-content:center;margin-top:18px;}
+  .m-langs a{font-size:14px !important;font-weight:700;padding:8px 14px !important;border:1px solid rgba(255,255,255,.3);border-radius:8px;border-bottom:1px solid rgba(255,255,255,.3) !important;}
+  .m-langs a.on{background:#B8804A;border-color:#B8804A;}
 </style>
 </head>
 <body>
@@ -202,7 +214,7 @@
     <a href="https://www.instagram.com/contrast_stone" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor"/></svg></a>
   </div>
   <div class="topbar-right">
-    <a class="lang-link" href="catalog.html">العربية</a>
+    <div class="lang-dd" id="langDd"><button type="button" class="lang-btn lang-link" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>EN</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="lang-menu" role="menu"><a role="menuitem" href="catalog-en.html" hreflang="en" lang="en" class="on" aria-current="true">English</a><a role="menuitem" href="catalog.html" hreflang="ar" lang="ar">العربية</a><a role="menuitem" href="catalog-ru.html" hreflang="ru" lang="ru">Русский</a></div></div>
     <a class="admin-link" id="adminLoginLink" href="javascript:void(0)" style="display:none">Admin Login</a>
     <a class="nav-cta" href="https://wa.me/201123883389" target="_blank" rel="noopener">
       Get a Quote
@@ -241,6 +253,7 @@
   <a href="catalog-en.html">Catalog</a>
   <a href="index.html#testimonials">Reviews</a>
   <a href="index.html#contact">Contact</a>
+<div class="m-langs"><a href="catalog-en.html" class="on">EN</a><a href="catalog.html">AR</a><a href="catalog-ru.html">RU</a></div>
 </nav>
 
 <a class="wa-float" href="https://wa.me/201123883389" target="_blank" rel="noopener" aria-label="Contact us on WhatsApp">
@@ -795,6 +808,15 @@
     }
     root.addEventListener('pointermove', onMove);
     root.addEventListener('pointerleave', onLeave, true);
+  })();
+</script>
+<script>
+  (function(){
+    var dd = document.getElementById('langDd'), b = document.getElementById('langBtn');
+    if (!dd || !b) return;
+    b.addEventListener('click', function(e){ e.stopPropagation(); var o = dd.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    document.addEventListener('click', function(e){ if (!dd.contains(e.target)) { dd.classList.remove('open'); b.setAttribute('aria-expanded','false'); } });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { dd.classList.remove('open'); b.setAttribute('aria-expanded','false'); } });
   })();
 </script>
 </body>
